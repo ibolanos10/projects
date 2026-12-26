@@ -1,0 +1,16 @@
+header {
+  font-size: 30px;
+  text-align: center;
+  background-color: rgb(193, 213, 155);
+  text-transform: uppercase;
+  padding-top: .5em;
+  font-weight: bold;
+}
+
+div {
+  display: block;
+  width: 200px;
+  font-size: 12px;
+  float: right;
+  text-transform: capitalize;
+}

@@ -1,0 +1,19 @@
+nav {
+  background-color: rgb(191, 208, 223);
+  font-size: 18px;
+  text-transform: capitalize;
+  margin-top: 14px;
+}
+
+/* a direct child to nav */
+nav > a {
+  /* no underline */
+  text-decoration: none;
+  padding: .5em 1em;
+  display: inline-block;
+  color: white;
+}
+
+nav > a:hover {
+  background-color: darkgray;
+}

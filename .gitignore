@@ -1,0 +1,20 @@
+# IDE and editor configurations
+.idea/
+*.iml
+.vscode/
+
+# macOS
+.DS_Store
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Java build output
+target/
+
+# Angular and Node.js
+node_modules/
+dist/
+.angular/

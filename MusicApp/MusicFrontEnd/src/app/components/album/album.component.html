@@ -1,0 +1,21 @@
+<article>
+
+  <!-- whenever you use property binding
+       what's inside the quotes is JS/TS -->
+  <img [src]= "album.imageUrl" [alt]= "album.artist.name + ': ' + album.title">
+
+  <h2> {{ album.title }} </h2>
+  <p> {{ album.artist.name }} </p>
+  <ul>
+    <li>Genre: {{ album.genre }}</li>
+    <li>Label: {{ album.label }}</li>
+  </ul>
+
+  <!-- these buttons communicate user actions
+     or navigate to the album details page -->
+
+  <button type="button" (click)= "updateAlbum()">UPDATE</button>
+  <button type="button" (click)= "deleteAlbum()">DELETE</button>
+  <button type="button" (click)="getAlbumDetails()">GET ALBUM DETAILS</button>
+
+</article>
