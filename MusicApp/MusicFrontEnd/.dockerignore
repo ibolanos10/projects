@@ -1,0 +1,27 @@
+# Node.js dependencies
+node_modules/
+
+# Angular build output and cache
+dist/
+.angular/
+
+# Test coverage
+coverage/
+
+# IntelliJ files
+.idea/
+*.iml
+
+# VS Code files
+.vscode/
+
+# Git files
+.git/
+.gitignore
+
+# macOS files
+.DS_Store
+
+# Environment variables and secrets
+.env
+.env.*
