@@ -1,0 +1,74 @@
+services:
+
+  # MySQL database
+  music-mysql:
+    image: mysql:9.7
+    container_name: music-mysql
+    ports:
+      - "127.0.0.1:3307:3306"
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?Set MYSQL_ROOT_PASSWORD in .env}
+    volumes:
+      - music-mysql-data:/var/lib/mysql
+      - ./database/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    networks:
+      - music-network
+    healthcheck:
+      test: ["CMD-SHELL", "mysql -u root -p\"$$MYSQL_ROOT_PASSWORD\" -D music_db -e 'SELECT 1'"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+    restart: unless-stopped
+
+  # Spring Boot backend
+  music-backend:
+    image: music-backend:1.0
+    build:
+      context: ./MusicBackend
+      dockerfile: Dockerfile
+    container_name: music-backend
+    ports:
+      - "127.0.0.1:8080:8080"
+    environment:
+      DB_URL: jdbc:mysql://music-mysql:3306/music_db
+      DB_USERNAME: root
+      DB_PASSWORD: ${MYSQL_ROOT_PASSWORD:?Set MYSQL_ROOT_PASSWORD in .env}
+    networks:
+      - music-network
+    depends_on:
+      music-mysql:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://localhost:8080/artist > /dev/null"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+    restart: unless-stopped
+
+  # Angular frontend
+  music-frontend:
+    image: music-frontend:1.0
+    build:
+      context: ./MusicFrontEnd
+      dockerfile: Dockerfile
+    container_name: music-frontend
+    ports:
+      - "127.0.0.1:4200:80"
+    networks:
+      - music-network
+    depends_on:
+      music-backend:
+        condition: service_healthy
+    restart: unless-stopped
+
+# Shared Docker network
+networks:
+  music-network:
+    external: true
+
+# Persistent MySQL storage
+volumes:
+  music-mysql-data:
+    external: true
