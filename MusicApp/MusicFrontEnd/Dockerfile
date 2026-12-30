@@ -1,5 +1,5 @@
 # Stage 1: Build the Angular application
-FROM node:26-alpine AS build
+FROM --platform=$BUILDPLATFORM node:26-alpine AS build
 
 WORKDIR /app
 
