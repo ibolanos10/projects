@@ -23,10 +23,7 @@ services:
 
   # Spring Boot backend
   music-backend:
-    image: music-backend:1.0
-    build:
-      context: ./MusicBackend
-      dockerfile: Dockerfile
+    image: ibolanos10/music-backend:1.0
     container_name: music-backend
     ports:
       - "127.0.0.1:8080:8080"
@@ -49,10 +46,7 @@ services:
 
   # Angular frontend
   music-frontend:
-    image: music-frontend:1.0
-    build:
-      context: ./MusicFrontEnd
-      dockerfile: Dockerfile
+    image: ibolanos10/music-frontend:1.0
     container_name: music-frontend
     ports:
       - "127.0.0.1:4200:80"
