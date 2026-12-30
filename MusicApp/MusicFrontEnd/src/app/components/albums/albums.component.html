@@ -92,19 +92,14 @@
 
         @if (trackCount!.errors?.['required']) {
           <span>Track count is required</span>
-        }
-
-        @if (trackCount!.errors?.['pattern']) {
+        } @else if (trackCount!.errors?.['min']) {
+          <span>Track count must be at least 1</span>
+        } @else if (trackCount!.errors?.['max']) {
+          <span>Track count must be 50 or less</span>
+        } @else if (trackCount!.errors?.['pattern']) {
           <span>Track count must be a whole number</span>
         }
 
-        @if (trackCount!.errors?.['min']) {
-          <span>Track count must be at least 1</span>
-        }
-
-        @if (trackCount!.errors?.['max']) {
-          <span>Track count must be 50 or less</span>
-        }
       </p>
     }
 
