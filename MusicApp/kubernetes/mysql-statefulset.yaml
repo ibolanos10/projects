@@ -1,0 +1,71 @@
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: music-mysql
+  namespace: musicapp
+spec:
+  serviceName: music-mysql
+  replicas: 1
+  selector:
+    matchLabels:
+      app: music-mysql
+  template:
+    metadata:
+      labels:
+        app: music-mysql
+    spec:
+      containers:
+        - name: mysql
+          image: mysql:9.7
+          ports:
+            - containerPort: 3306
+          env:
+            - name: MYSQL_ROOT_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: music-mysql-secret
+                  key: MYSQL_ROOT_PASSWORD
+          volumeMounts:
+            - name: mysql-data
+              mountPath: /var/lib/mysql
+            - name: mysql-init
+              mountPath: /docker-entrypoint-initdb.d
+              readOnly: true
+          startupProbe:
+            exec:
+              command:
+                - sh
+                - -c
+                - 'mysql -h 127.0.0.1 -u root -p"$MYSQL_ROOT_PASSWORD" -D music_db -e "SELECT 1 FROM album LIMIT 1"'
+            periodSeconds: 5
+            timeoutSeconds: 3
+            failureThreshold: 30
+          readinessProbe:
+            exec:
+              command:
+                - sh
+                - -c
+                - 'mysql -h 127.0.0.1 -u root -p"$MYSQL_ROOT_PASSWORD" -D music_db -e "SELECT 1 FROM album LIMIT 1"'
+            periodSeconds: 5
+            timeoutSeconds: 3
+            failureThreshold: 3
+          livenessProbe:
+            tcpSocket:
+              port: 3306
+            periodSeconds: 10
+            timeoutSeconds: 3
+            failureThreshold: 3
+      volumes:
+        - name: mysql-init
+          configMap:
+            name: music-mysql-init
+  volumeClaimTemplates:
+    - metadata:
+        name: mysql-data
+      spec:
+        accessModes:
+          - ReadWriteOnce
+        storageClassName: local-path
+        resources:
+          requests:
+            storage: 2Gi
